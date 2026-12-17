@@ -1,0 +1,30 @@
+example :
+    (∀ A : Fin 13 → Fin 13 → ℝ, (∀ i j : Fin 13, |A i j| ≤ 1) →
+      ∃ x : Fin 13 → ℝ, (∀ j : Fin 13, x j = 1 ∨ x j = -1) ∧
+        ∀ i : Fin 13, |∑ j : Fin 13, A i j * x j| ≤ 6) ∧
+    (∃ A : Fin 13 → Fin 13 → ℝ, (∀ i j : Fin 13, |A i j| ≤ 1) ∧
+      ∀ x : Fin 13 → ℝ, (∀ j : Fin 13, x j = 1 ∨ x j = -1) →
+        ∃ i : Fin 13, 6 ≤ |∑ j : Fin 13, A i j * x j|) :=
+  @Spencer10c.exact_order_13
+#check @Spencer10c.exact_order_13
+#print axioms Spencer10c.exact_order_13
+example :
+    (∀ A : Fin 14 → Fin 14 → ℝ, (∀ i j : Fin 14, |A i j| ≤ 1) →
+      ∃ x : Fin 14 → ℝ, (∀ j : Fin 14, x j = 1 ∨ x j = -1) ∧
+        ∀ i : Fin 14, |∑ j : Fin 14, A i j * x j| ≤ 6) ∧
+    (∃ A : Fin 14 → Fin 14 → ℝ, (∀ i j : Fin 14, |A i j| ≤ 1) ∧
+      ∀ x : Fin 14 → ℝ, (∀ j : Fin 14, x j = 1 ∨ x j = -1) →
+        ∃ i : Fin 14, 6 ≤ |∑ j : Fin 14, A i j * x j|) :=
+  @Spencer10c.exact_order_14
+#check @Spencer10c.exact_order_14
+#print axioms Spencer10c.exact_order_14
+example :
+    (∀ A : Fin 16 → Fin 16 → ℝ, (∀ i j : Fin 16, |A i j| ≤ 1) →
+      ∃ x : Fin 16 → ℝ, (∀ j : Fin 16, x j = 1 ∨ x j = -1) ∧
+        ∀ i : Fin 16, |∑ j : Fin 16, A i j * x j| ≤ 7) ∧
+    (∃ A : Fin 16 → Fin 16 → ℝ, (∀ i j : Fin 16, |A i j| ≤ 1) ∧
+      ∀ x : Fin 16 → ℝ, (∀ j : Fin 16, x j = 1 ∨ x j = -1) →
+        ∃ i : Fin 16, 7 ≤ |∑ j : Fin 16, A i j * x j|) :=
+  @Spencer10c.exact_order_16
+#check @Spencer10c.exact_order_16
+#print axioms Spencer10c.exact_order_16

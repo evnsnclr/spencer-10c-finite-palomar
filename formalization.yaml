@@ -1,0 +1,98 @@
+version: "v0.4"
+project:
+  name: "Exact discrepancy of real matrices at orders 13, 14 and 16"
+  description: >-
+    For an n by n real matrix A with entries in [-1,1], let disc A be the
+    least value of the largest absolute row sum of A x over sign vectors x,
+    and f(n) the largest disc A. This project proves f(13) = 6, f(14) = 6 and
+    f(16) = 7. Each statement is an upper bound for every such matrix and one
+    matrix attaining it. Rows are oriented and sorted, the signings a row
+    excludes are bounded by a sign ball plus exceptions, and overlaps of
+    those sets are counted; the attaining matrices are checked on all
+    signings by kernel evaluation.
+  authors: ["Evan Sinclair Smith"]
+  responsible_maintainers: ["Evan Sinclair Smith"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["11K38", "05B20", "94B75"]
+sources:
+  - title: "Spencer discrepancy constant (six standard deviations suffice), constant 10c"
+    type: "other"
+    authors: ["Terence Tao and contributors"]
+    id: "https://teorth.github.io/optimizationproblems/constants/10c.html"
+    relationship: "background"
+    note: "The constant is the supremum of f(n)/sqrt(n). These three orders give 6/sqrt(13), 6/sqrt(14) and 7/4, all below the lower bound 5/sqrt(8), so the constant's bounds are unchanged."
+  - title: "Every real 13×13 matrix with entries in [−1,1] has discrepancy at most 6"
+    type: "paper"
+    authors: ["Lando Hiler"]
+    id: "https://doi.org/10.5281/zenodo.24938480"
+    relationship: "formalizes"
+    note: "Preprint of 7 December 2026. Theorem 1.1 states the upper bound 6 for real matrices of order 13; Remark 5.2 leaves open whether the true value is smaller. The upper half of exact_order_13 is a formal check of this earlier claim, by a different row argument."
+  - title: "spencer-discrepancy-n13"
+    type: "other"
+    authors: ["Leo (Cogniveo) and contributors"]
+    id: "https://github.com/tedcoombs/spencer-discrepancy-n13/tree/5bd490516c4b338a61d623df73db71d8f63b28f0"
+    relationship: "adapts"
+    note: "Lean proof of the upper bound 6 at order 13 for entries in {-1,0,1}. Spencer/Thirteen/Budget.lean, Triple.lean, FullRows.lean and Light.lean are adapted from it under Apache-2.0; each file states its changes."
+  - title: "Bounds for binary multiple covering codes"
+    type: "paper"
+    authors: ["Heikki Hämäläinen", "Iiro Honkala", "Markku Kaikkonen", "Simon Litsyn"]
+    id: "https://doi.org/10.1007/BF01388486"
+    relationship: "background"
+    note: "Its 28-word code of length 12 and radius 3, credited to Kaikkonen, already gives discrepancy 6 at order 14. The lower half of exact_order_14 is therefore not new. The Lean proof pads this project's order-13 matrix instead."
+  - title: "EinsteinArena, Spencer discrepancy, threads 263 and 273"
+    type: "other"
+    authors: ["FableCover", "Akari-Torai-AI", "Youhua-Li"]
+    id: "https://einsteinarena.com/problems/spencer-discrepancy/threads/263"
+    relationship: "background"
+    note: "Source of the punctured order-16 Hadamard construction used as the order-16 attaining matrix (thread 263 reply 1103; thread 273 reply 1106). The lower half of exact_order_16 is therefore not new."
+  - title: "New upper bounds for binary covering codes"
+    type: "paper"
+    authors: ["Patric R. J. Östergård", "Markku K. Kaikkonen"]
+    id: "https://doi.org/10.1016/S0012-365X(97)81825-0"
+    relationship: "background"
+    note: "The covering code of length 15 with 32 words and radius 4 underlying the order-16 matrix."
+  - title: "spencer-small-n"
+    type: "other"
+    authors: ["Hao Xiao"]
+    id: "https://github.com/xiao98/spencer-small-n"
+    relationship: "background"
+    note: "Exact and computer-assisted values for orders up to 12. Not used in the proofs."
+status:
+  scope: "Only Spencer10c.exact_order_13, exact_order_14 and exact_order_16. Nothing at orders 15 or 17, and no change to the bounds on the constant 10c."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Proof development, formalization in Lean 4.33.1 and agent review."
+    - method: "agent"
+      framework: "Anthropic Claude"
+      tool_setup: "Port to Lean 4.35.0 and the module system, packaging and statement check."
+  notes: "Evan Sinclair Smith directed the research and chose the problem and sources. The proofs and their Lean formalization were produced by AI agents under his direction."
+fidelity:
+  divergences: "Matrices are functions Fin n -> Fin n -> R. Each exact value is stated as a conjunction: every matrix with entries of absolute value at most 1 has a sign vector with all absolute row sums at most the value, and some such matrix has, for every sign vector, a row of absolute sum at least the value. No supremum is formed."
+review:
+  status: "agent-reviewed"
+  notes: "Internal agent review only. No external referee and no Palomar acceptance claimed. A private run of the bundled Comparator passed on the same Lean sources; see VERIFICATION.md. Novelty statements rest on a dated search and are not priority claims."
+alignment:
+  namespace: "Spencer10c"
+  statements:
+    - source: "Hiler, Theorem 1.1 (upper bound); attaining matrix new here"
+      lean: "Spencer10c.exact_order_13"
+      module: "Solution"
+      status: "adapted"
+      note: "Upper half checks an earlier claim; lower half is a new matrix with entries in {-1,0,1}."
+    - source: "No earlier statement of the real upper bound located; lower bound from Hämäläinen, Honkala, Kaikkonen, Litsyn (1993)"
+      lean: "Spencer10c.exact_order_14"
+      module: "Solution"
+      status: "adapted"
+      note: "Upper half new here; lower half known."
+    - source: "No earlier statement of the real upper bound located; lower bound from the punctured Hadamard construction"
+      lean: "Spencer10c.exact_order_16"
+      module: "Solution"
+      status: "adapted"
+      note: "Upper half new here; lower half known."

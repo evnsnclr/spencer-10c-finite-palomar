@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.ir.sig
+*.log
+.DS_Store
+_pace_runs/
+_pace_results/

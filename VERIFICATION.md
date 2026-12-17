@@ -32,11 +32,20 @@ commit 1a7e3a0 ran as job 17277918 and gave **no verdict**. con-ron accepted
 the scheduler preempted the job at 1 h 43 m, its node-local temporary files
 vanished, and Comparator exited with status 1 ("no such file or directory")
 without printing its final line. This is the same failure as the three
-uncounted runs above. So the only Comparator pass is on commit 1740c3d; there
-is none on a later tree. Commits after 1a7e3a0 differ from it only in
+uncounted runs above. Commits after 1a7e3a0 differ from it only in
 `formalization.yaml` and this file.
 
-This public repository is a single commit made from that final tree. It
-differs from it in two ways only: the first lines of `README.md`, and the
+A further repeat of the full job on the tree of commit 9a3c86c ran as job
+17281311 on 17 December 2026 and **passed** (1 h 44 m 1 s, not preempted,
+exit 0): clean build from nothing (1,743 jobs), exact types and standard
+axioms, then `lake comparator`: con-ron accepted 16,612 declarations
+(`--verified`), NanoDa accepts, the Lean default kernel accepts, `Your
+solution is okay!`. The 114 hashes in its `inputs.sha256` equal those of the
+files of commit 9a3c86c. So there are two Comparator passes: 1740c3d (job
+17268862) and 9a3c86c (job 17281311). Still a local run of Comparator, not
+a Palomar registration.
+
+This public repository was made from the tree of commit 9a3c86c. It differs
+from that tree in three ways only: the first lines of `README.md`, the
 omission of the cluster job script used for the runs above, which carried
-account details. No Lean or build file differs.
+account details, and this file. No Lean or build file differs.

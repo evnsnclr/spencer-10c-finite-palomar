@@ -49,3 +49,10 @@ This public repository was made from the tree of commit 9a3c86c. It differs
 from that tree in three ways only: the first lines of `README.md`, the
 omission of the cluster job script used for the runs above, which carried
 account details, and this file. No Lean or build file differs.
+
+A later commit changes `formalization.yaml`, `NOTICE` and `README.md` only,
+to record the reused Lean development and the order-16 witness more
+precisely and to state the human and automated contributions consistently.
+It follows the non-blocking comments of Palomar's automated review of the
+first submission. No Lean or build file differs from the two trees that
+passed Comparator.

@@ -5,10 +5,12 @@ The original contributions to this standalone project are licensed under
 the Apache License, Version 2.0. See LICENSE. Third-party materials retain
 their own notices and licences.
 
-Proof credit and project direction: Evan Sinclair Smith.
-AI-assisted research, formalization and review using OpenAI Codex.
-AI-assisted port to the Lean module system, packaging and review using
-Anthropic Claude.
+Project direction, choice of problem and choice of sources: Evan Sinclair
+Smith. He wrote no proof step by hand.
+The proofs and their Lean formalization were developed and reviewed by
+OpenAI Codex agents under his direction.
+The port to the Lean module system, the packaging and a further review were
+done by Anthropic Claude under his direction.
 
 Spencer/Thirteen/{Budget,Triple,FullRows,Light}.lean are adapted from
 Leo (Cogniveo) and contributors, spencer-discrepancy-n13, revision

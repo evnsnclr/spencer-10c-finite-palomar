@@ -60,6 +60,7 @@ the order-16 upper bound 7 for sign matrices only.
 
 The research, the proofs and the Lean code were produced by AI agents (OpenAI
 Codex; port and packaging by Anthropic Claude) under the direction of Evan
-Sinclair Smith. All mathematical review so far is by AI agents.
+Sinclair Smith, who chose the problem and the sources and wrote no proof
+step by hand. All mathematical review so far is by AI agents.
 
 See `VERIFICATION.md` for what has and has not been checked.

@@ -45,8 +45,8 @@ sources:
     type: "other"
     authors: ["FableCover", "Akari-Torai-AI", "Youhua-Li"]
     id: "https://einsteinarena.com/problems/spencer-discrepancy/threads/263"
-    relationship: "background"
-    note: "Source of the punctured order-16 Hadamard construction used as the order-16 attaining matrix (thread 263 reply 1103; thread 273 reply 1106). The lower half of exact_order_16 is therefore not new."
+    relationship: "formalizes"
+    note: "Supplies the lower-bound witness at order 16: the punctured order-16 Hadamard matrix in Spencer/Sixteen/Lower.lean is the construction of thread 263 reply 1103 and thread 273 reply 1106, and the Lean proof checks it on all signings. The lower half of exact_order_16 is therefore not new."
   - title: "New upper bounds for binary covering codes"
     type: "paper"
     authors: ["Patric R. J. Östergård", "Markku K. Kaikkonen"]
@@ -59,6 +59,10 @@ sources:
     id: "https://github.com/xiao98/spencer-small-n"
     relationship: "background"
     note: "Exact and computer-assisted values for orders up to 12. Not used in the proofs."
+related_formalizations:
+  - id: "https://github.com/tedcoombs/spencer-discrepancy-n13/tree/5bd490516c4b338a61d623df73db71d8f63b28f0"
+    relationship: "adapts"
+    note: "Leo (Cogniveo) and contributors, Lean proof of the upper bound 6 at order 13 for entries in {-1,0,1}, Apache-2.0. Reused in the real upper bound at order 13: the budget count (Spencer/Thirteen/Budget.lean), the triple-overlap estimate (Triple.lean), the full sign row intersection proof (FullRows.lean) and the light-row case (Light.lean). Each of the four files states its changes in its header. Spencer/Thirteen/Upper.lean is new and calls the full-row intersection proof. Nothing at orders 14 or 16 is taken from it."
 status:
   scope: "Only Spencer10c.exact_order_13, exact_order_14 and exact_order_16. Nothing at orders 15 or 17, and no change to the bounds on the constant 10c."
   sorry_count: 0
@@ -72,7 +76,7 @@ automation:
     - method: "agent"
       framework: "Anthropic Claude"
       tool_setup: "Port to Lean 4.35.0 and the module system, packaging and statement check."
-  notes: "Evan Sinclair Smith directed the research and chose the problem and sources. The proofs and their Lean formalization were produced by AI agents under his direction."
+  notes: "Evan Sinclair Smith directed the research and chose the problem and sources. He wrote no proof step by hand. The proofs and their Lean formalization were produced by AI agents under his direction."
 fidelity:
   divergences: "Matrices are functions Fin n -> Fin n -> R. Each exact value is stated as a conjunction: every matrix with entries of absolute value at most 1 has a sign vector with all absolute row sums at most the value, and some such matrix has, for every sign vector, a row of absolute sum at least the value. No supremum is formed."
 review:
